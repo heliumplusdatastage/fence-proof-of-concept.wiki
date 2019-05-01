@@ -68,6 +68,8 @@ Result will be a JSON list of API keys such as
 
 (2b) To create an API key for current user, plug access_token in here:
 
+Creation request must contain 'scope=data' or when the API key used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. See fence/blueprints/storage_creds/api.py for generation of API key with scope.
+
 curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data"
 
 {
