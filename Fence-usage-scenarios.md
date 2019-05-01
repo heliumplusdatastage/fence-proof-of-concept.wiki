@@ -13,7 +13,7 @@ Authorization: Basic eU9VUGpOWGJlMEt6V0Y4TFpFWlM0Rk9zMXlQaE5CbHdsblJkSXg0NjpHRzc
 
 (1) Client: Hit Oauth2 /authorize endpoint (from Web browser or a client that respects redirects):
 
-// The user trying to log in must be in the RENCI "organization" in Google [the "internal organization" per https://support.google.com/cloud/answer/6158849?hl=en]
+The user trying to log in must be in the RENCI "organization" in Google [the "internal organization" per https://support.google.com/cloud/answer/6158849?hl=en]
 
 https://dev-auth.commonsshare.org/fence/oauth2/authorize?client_id=yOUPjNXbe0KzWF8LZEZS4FOs1yPhNBlwlnRdIx46&response_type=code&redirect_uri=https%3A%2F%2Fdev-auth.commonsshare.org%2Ftestfenceclient&scope=openid&confirm=yes
 
@@ -46,15 +46,15 @@ authlib.jose.errors.ExpiredTokenError: expired_token: The token is expired
 ```
 ## Get or generate user API key
 ```
-(1) Hit authorization endpoint and get access_token cookie
+The access_token used to create an API key must be created in the manner below because Fence will not create an access token with the required "credentials" audience on behalf of a client or user - only a session. See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session
+
+(1) Hit authorization endpoint and get access_token cookie for session
 
 Open FF tab to Web Developer -> Network
 
 https://dev-auth.commonsshare.org/fence/oauth2/authorize?client_id=yOUPjNXbe0KzWF8LZEZS4FOs1yPhNBlwlnRdIx46&response_type=code&redirect_uri=https%3A%2F%2Fdev-auth.commonsshare.org%2Ftestfenceclient&scope=openid&confirm=yes
 
 Under Method, click GET that corresponds to the 200 Status and in the right sidebar go to Cookies. Copy access_token cookie string.
-
-// This access_token must be created in this manner because Fence will not create an access token with the required "credentials" audience on behalf of a client or user, only a session. See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session
 
 (2a) To get current user's list of API keys, plug access_token in here:
 
@@ -68,7 +68,7 @@ Result will be a JSON list of API keys such as
 
 (2b) To create an API key for current user, plug access_token in here:
 
-curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>"
+curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data"
 
 {
   "api_key": "<long encoded JWT access token>", 
