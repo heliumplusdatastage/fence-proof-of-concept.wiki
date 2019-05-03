@@ -66,9 +66,11 @@ Result will be a JSON list of API keys such as
   "jtis": []
 }
 
-(2b) To create an API key for current user, plug access_token in here:
+(2b) To create an API key for current user, plug the session access_token from above in the request below and put the scope value(s) in the request that will be needed by the user via use of the API key.
 
-Creation request must contain 'scope=data' or when the API key used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. See fence/blueprints/storage_creds/api.py for generation of API key with scope.
+For example, to access the /data endpoint, 'scope=data' must be sent as a request parameter or else when the API key is subsequently used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. More at fence/blueprints/storage_creds/api.py.
+
+To send multiple scopes, separate with a space (e.g., "scope=data foo")
 
 curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data"
 
