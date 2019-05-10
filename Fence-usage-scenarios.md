@@ -70,9 +70,9 @@ Result will be a JSON list of API keys such as
 
 For example, to access the /data endpoint, 'scope=data' must be sent as a request parameter or else when the API key is subsequently used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. More at fence/blueprints/storage_creds/api.py.
 
-To send multiple scopes, separate with a space (e.g., "scope=data foo")
+To send multiple scopes, send as multiple POST parameters with the name "scope":
 ```
-curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data"
+curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data" -d "scope=user"
 
 {
   "api_key": "<long encoded JWT access token>", 
