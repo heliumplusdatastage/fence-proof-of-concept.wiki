@@ -46,7 +46,7 @@ authlib.jose.errors.ExpiredTokenError: expired_token: The token is expired
 ```
 ## Get or generate user API key
 
-The access_token used to create an API key must be created in the manner below because Fence will not create an access token with the required "credentials" audience on behalf of a client or user - only a session. See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session
+The access_token used to create an API key must be created in a user session (as below) because Fence will not create an access token with the required "credentials" audience on behalf of a client or user - only in a session. See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session.
 
 (1) Hit authorization endpoint and get access_token cookie for session
 
@@ -66,7 +66,7 @@ Result will be a JSON list of API keys such as
   "jtis": []
 }
 ```
-(2b) To create an API key for current user, plug the session access_token from above in the request below and put the scope value(s) in the request that will be needed by the user via use of the API key.
+(2b) To create an API key for current user, plug the session access_token from above in the request below. Also include the scope value(s) that will be needed in the access_tokens that will be created using the API key.
 
 For example, to access the /data endpoint, 'scope=data' must be sent as a request parameter or else when the API key is subsequently used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. More at fence/blueprints/storage_creds/api.py.
 
