@@ -68,7 +68,7 @@ Result will be a JSON list of API keys such as
 ```
 (2b) To create an API key for current user, plug the session access_token from above in the request below. Also include the scope value(s) that will be needed in the access_tokens that will be created using the API key.
 
-For example, to access the /data endpoint, 'scope=data' must be sent as a request parameter or else when the API key is subsequently used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. More at fence/blueprints/storage_creds/api.py.
+For example, to access the /data endpoint, "scope=data" must be sent as a request parameter or else when the API key is subsequently used an error "Invalid token : [401] - Authentication Error: missing audiences: set(['data'])"} will be thrown. Also, "scope=user" must be set if a signed URL is being requested or the request will crash due to a Fence bug. More at fence/blueprints/storage_creds/api.py.
 
 To send multiple scopes, send as multiple POST parameters with the name "scope":
 ```
