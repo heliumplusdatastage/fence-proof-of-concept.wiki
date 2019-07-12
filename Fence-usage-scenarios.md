@@ -72,10 +72,30 @@ For example, to access the /data endpoint, "scope=data" must be sent as a reques
 
 To send multiple scopes, send as multiple POST parameters with the name "scope":
 ```
-curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "Content-Type: application/json" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data" -d "scope=user"
+curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "accept: */*" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: Bearer <access_token>" -d "scope=data" -d "scope=user"
 
 {
   "api_key": "<long encoded JWT access token>", 
   "key_id": "6e6856fe-6d13-48ef-9af6-c378f052890a"
 }
 ```
+### This can also be done in browser (FF):
+```
+Open a tab and open Web Developer -> Web Console -> Network tab
+
+http://m1.europa.renci.org/oauth2/authorize?client_id=hGwB2MuuKQrargO3bgoWOQiJtMPiA1WTsslJPduU&response_type=code&redirect_uri=http%3A%2F%2Fm1.europa.renci.org%2F&scope=openid&confirm=yes
+
+In the network tab on the 200 response line do "edit and resend"
+
+Change method to POST
+Change URL to http://m1.europa.renci.org/credentials/api
+Add request headers:
+Content-Type: application/x-www-form-urlencoded
+Authorization: Bearer <access_token from Storage tab>
+Cookie: csrftoken=<csrftoken from previous response>
+
+Request Body: scope=data&scope=user
+
+Click on 200 response and go to Respone -> Respose payload to get returned JSON
+```
+
