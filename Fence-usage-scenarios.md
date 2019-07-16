@@ -96,6 +96,6 @@ Cookie: csrftoken=<csrftoken from previous response>
 
 Request Body: scope=data&scope=user
 
-Click on 200 response and go to Respone -> Respose payload to get returned JSON
+Click Send, then click on 200 response and go to Response -> Response payload to get returned JSON containing API key
 ```
 
