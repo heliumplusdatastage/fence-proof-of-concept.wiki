@@ -13,7 +13,7 @@ Authorization: Basic eU9VUGpOWGJlMEt6V0Y4TFpFWlM0Rk9zMXlQaE5CbHdsblJkSXg0NjpHRzc
 ```
 (1) Client: Hit Oauth2 /authorize endpoint (from Web browser or a client that respects redirects):
 
-The user trying to log in must be in the RENCI "organization" in Google [the "internal organization" per https://support.google.com/cloud/answer/6158849?hl=en]
+The user trying to log in must be in the RENCI "organization" in Google [the "internal organization" per https://support.google.com/cloud/answer/6158849?hl=en] and must be set up in in Fence's user.yaml file.
 ```
 https://dev-auth.commonsshare.org/fence/oauth2/authorize?client_id=yOUPjNXbe0KzWF8LZEZS4FOs1yPhNBlwlnRdIx46&response_type=code&redirect_uri=https%3A%2F%2Fdev-auth.commonsshare.org%2Ftestfenceclient&scope=openid&confirm=yes
 
@@ -46,7 +46,9 @@ authlib.jose.errors.ExpiredTokenError: expired_token: The token is expired
 ```
 ## Get or generate user API key
 
-The access_token used to create an API key must be created in a user session (as below) because Fence will not create an access token with the required "credentials" audience on behalf of a client or user - only in a session. See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session.
+The access_token used to create an API key must be created in a user session (as below) because Fence will not create an access token with the required "credentials" audience on behalf of a client or user - only in a session. (See fence-2.7.1/fence/jwt/token.py. See also fence-2.7.1/fence/resources/user/user_session.py for details on user session.)
+
+The user trying to log in must be in the RENCI "organization" in Google [the "internal organization" per https://support.google.com/cloud/answer/6158849?hl=en] and must be set up in in Fence's user.yaml file.
 
 (1) Hit authorization endpoint and get access_token cookie for session
 
