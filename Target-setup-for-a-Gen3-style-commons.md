@@ -32,7 +32,7 @@ https://www.googleapis.com/auth/admin.directory.user.security
 ```
 The domain admin creates a JSON API key for the service account per https://cloud.google.com/iam/docs/creating-managing-service-account-keys, puts the JSON credentials file in the container bind mount config dir (with path specified in GOOGLE_APPLICATION_CREDENTIALS, below), and (?) restricts the service account to certain URLs and https://cloud.google.com/blog/products/gcp/help-keep-your-google-cloud-service-account-keys-safe.
 
-The domain admin goes to https://console.developers.google.com/apis/api/admin.googleapis.com/overview?project=<project id number> from logged-in browser session and enables Admin API.
+The domain admin goes to https://console.developers.google.com/apis/api/admin.googleapis.com/overview?project=PROJECT_ID_NUMBER from logged-in browser session and enables Admin API.
 
 The Fence admin sets CIRRUS_CFG properties for the following to the project's values:
 ```
