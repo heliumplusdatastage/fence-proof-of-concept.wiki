@@ -1,18 +1,28 @@
+(NB: this is a "best guess" at this point based on documentation at https://github.com/uc-cdis/cirrus) and discussions with Gen3)
+
 The following steps are performed for every Gen3-style "data commons" secondary domain renci-foo.org that we add:
 
-RCIADMIN sets up a secondary Cloud Identity domain of renci-foo.org with user group-admin@renci-foo.org that has permissions to create and manipulate groups in renci-foo.org (and essentially no other permissions). 
+RCIADMIN sets up a secondary Cloud Identity domain of renci-foo.org and a renci-foo.org "domain admin" user that can create and admin GCP projects in the renci-foo.org domain and act as administrator of the Cloud Identity domain.
 
-Cloud Identity admin sets up a real user as renci-foo.org admin that can create and admin GCP projects in the renci-foo.org domain.
+RCIADMIN sets up group-admin@renci-foo.org user that has permissions to create and manipulate groups in the domain (and no other permissions).
 
-The renci-foo.org admin sets up a GCP project to contain auth resources such as VMs, projects, and other resources for Fence, indexd, WTS, etc. 
+The domain admin sets up a GCP project to contain auth resources such as VMs and other resources for Fence, indexd, WTS, etc. and sets resource quotas for this project.
 
-The renci-foo.org admin sets up an API key for the project.
+The domain admin creates a service account in the project for Fence and gives it the relevant permissions:
 
-The renci-foo.org admin creates a service account in the project and gives it the following permissions:
 ```
-[TODO]
+In GCP Console -> IAM & Admin -> Service Accounts -> CREATE SERVICE ACCOUNT -> Name: <project name>-fence
+
+In GCP Console -> IAM & admin create "Gen3 Fence (Cirrus) Storage Management Role with ID "projects/<project name>/roles/fence.storagemanager" and "storage.buckets.*" permissions.
+
+[more permissions probably needed - see https://github.com/uc-cdis/cirrus --> Project Configuration]
+
+In GCP Console -> In IAM->ADD [Permissions for project "<project name>"] add "<project name>@... as" New Member with Role set to "Gen3 Fence (Cirrus) [..]"
+
+In GCP Console -> IAM & admin -> Service accounts -> <service account name> check [] Enable G Suite Domain-wide Delegation // this may have to be after domain admin enables G Suite Domain.. step below
+Client ID: <long integer> -> Click "?" - VIEW CLIENT to see details 
 ```
-The renci-foo.org admin gives "domain-wide delegation of authority" to the service account and authorizes these OAuth2 API scopes:
+The domain admin enables G Suite Domain-wide Delegation per https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority (the steps under "Then, an administrator of the G Suite domain must complete the following steps"). For step 6 the domain admin authorizes these OAuth2 API scopes for the service account:
 ```
 https://www.googleapis.com/auth/admin.directory.group,
 https://www.googleapis.com/auth/admin.directory.group.readonly,
@@ -20,13 +30,15 @@ https://www.googleapis.com/auth/admin.directory.group.member,
 https://www.googleapis.com/auth/admin.directory.group.member.readonly,
 https://www.googleapis.com/auth/admin.directory.user.security
 ```
+The domain admin creates a JSON API key for the service account per https://cloud.google.com/iam/docs/creating-managing-service-account-keys, puts the JSON credentials file in the container bind mount config dir (with path specified in GOOGLE_APPLICATION_CREDENTIALS, below), and (?) restricts the service account to certain URLs and https://cloud.google.com/blog/products/gcp/help-keep-your-google-cloud-service-account-keys-safe.
+
 The Fence admin sets CIRRUS_CFG properties for the following to the project's values:
 ```
-GOOGLE_API_KEY: '<api key for the project>'
+GOOGLE_API_KEY: '<Google API key for service account "private_key_id" value from GOOGLE_APPLICATION_CREDENTIALS file (below)>'
 GOOGLE_PROJECT_ID: '<project ID to be managed by Cirrus (TODO: CAN THIS BE LEFT OUT?)>'
-GOOGLE_APPLICATION_CREDENTIALS: '<absolute path to json credentials file for service account>'
+GOOGLE_APPLICATION_CREDENTIALS: '<absolute path to JSON credentials file for service account>'
 GOOGLE_STORAGE_CREDS: ''
-GOOGLE_ADMIN_EMAIL: '<Admin email for Google Cloud Project (should be a service account)'
+GOOGLE_ADMIN_EMAIL: '<admin email for service account'
 GOOGLE_IDENTITY_DOMAIN 'renci-foo.org'
 GOOGLE_CLOUD_IDENTITY_ADMIN_EMAIL: 'group-admin@renci-foo.org'
 ```
