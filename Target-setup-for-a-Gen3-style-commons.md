@@ -13,10 +13,50 @@ The domain admin creates a service account in the project for Fence and gives it
 ```
 In GCP Console -> IAM & Admin -> Service Accounts -> CREATE SERVICE ACCOUNT -> Name: <project name>-fence
 
-In GCP Console -> IAM & admin create "Gen3 Fence (Cirrus) Storage Management Role with ID "projects/<project name>/roles/fence.storagemanager" and "storage.buckets.*" permissions.
+In GCP Console -> IAM & admin create "Gen3 Fence (Cirrus) Storage Management Role with ID "projects/<project name>/roles/fence.storagemanager" and add following permissions (see https://github.com/uc-cdis/cirrus --> Credentials):
 
-[more permissions probably needed - see https://github.com/uc-cdis/cirrus --> Project Configuration]
+- Service Account Admin -to manage service accounts
+- Service Account Token Creator -to manage service account keys
+- Service Account Key Admin -to delete service account keys
+- Viewer -to see project information
+- Storage Admin -to manage Google Storage buckets
+? Security Reviewer -to view IAM policies
 
+Results:
+
+23 assigned permissions
+iam.serviceAccountKeys.create
+iam.serviceAccountKeys.delete
+iam.serviceAccountKeys.get
+iam.serviceAccountKeys.list
+iam.serviceAccounts.create
+iam.serviceAccounts.delete
+iam.serviceAccounts.get
+iam.serviceAccounts.getAccessToken
+iam.serviceAccounts.getIamPolicy
+iam.serviceAccounts.implicitDelegation
+iam.serviceAccounts.list
+iam.serviceAccounts.setIamPolicy
+iam.serviceAccounts.signBlob
+iam.serviceAccounts.signJwt
+iam.serviceAccounts.update
+resourcemanager.projects.get
+storage.buckets.create
+storage.buckets.delete
+storage.buckets.get
+storage.buckets.getIamPolicy
+storage.buckets.list
+storage.buckets.setIamPolicy
+storage.buckets.update
+
+This sort of error means that more permissions are needed (see https://github.com/uc-cdis/cirrus --> Credentials):
+{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "status": "PERMISSION_DENIED"
+  }
+}
 In GCP Console -> In IAM->ADD [Permissions for project "<project name>"] add "<project name>@... as" New Member with Role set to "Gen3 Fence (Cirrus) [..]"
 
 In GCP Console -> IAM & admin -> Service accounts -> <service account name> check [] Enable G Suite Domain-wide Delegation // this may have to be after domain admin enables G Suite Domain.. step below
@@ -30,15 +70,19 @@ https://www.googleapis.com/auth/admin.directory.group.member,
 https://www.googleapis.com/auth/admin.directory.group.member.readonly,
 https://www.googleapis.com/auth/admin.directory.user.security
 ```
-The domain admin creates a JSON API key for the service account per https://cloud.google.com/iam/docs/creating-managing-service-account-keys, puts the JSON credentials file in the container bind mount config dir (with path specified in GOOGLE_APPLICATION_CREDENTIALS, below), and (?) restricts the service account to certain URLs and https://cloud.google.com/blog/products/gcp/help-keep-your-google-cloud-service-account-keys-safe.
+The domain admin creates a "ervice account key" (JSON credentials) per https://cloud.google.com/iam/docs/creating-managing-service-account-keys, puts the JSON credentials file in the container bind mount config dir (with path specified in GOOGLE_APPLICATION_CREDENTIALS, below). See also https://cloud.google.com/blog/products/gcp/help-keep-your-google-cloud-service-account-keys-safe.
 
-The domain admin goes to https://console.developers.google.com/apis/api/admin.googleapis.com/overview?project=PROJECT_ID_NUMBER from logged-in browser session and enables Admin API.
+The domain admin creates a Google "API key" at https://console.developers.google.com, restricts the service account to certain URLs, and from logged-in browser session enables APIs by going to (1) https://console.developers.google.com/apis/api/admin.googleapis.com/overview and (2) https://console.developers.google.com/apis/api/iam.googleapis.com/overview?project=dev-helx-auth-data
 
-The Fence admin sets CIRRUS_CFG properties for the following to the project's values:
+[TODO put relevant Fence setup steps here]
+- "The domain admin creates an OAuth 2.0 client ID"
+- etc.
+
+The Fence admin sets CIRRUS_CFG properties for the following to the values for the project from above:
 ```
-GOOGLE_API_KEY: '<Google API key for service account "private_key_id" value from GOOGLE_APPLICATION_CREDENTIALS file (below)>'
+GOOGLE_API_KEY: '<Google API key>'
 GOOGLE_PROJECT_ID: '<project ID to be managed by Cirrus (TODO: CAN THIS BE LEFT OUT?)>'
-GOOGLE_APPLICATION_CREDENTIALS: '<absolute path to JSON credentials file for service account>'
+GOOGLE_APPLICATION_CREDENTIALS: '<absolute path to JSON credentials file for service accoun key>'
 GOOGLE_STORAGE_CREDS: ''
 GOOGLE_ADMIN_EMAIL: '<admin email for service account'
 GOOGLE_IDENTITY_DOMAIN 'renci-foo.org'
