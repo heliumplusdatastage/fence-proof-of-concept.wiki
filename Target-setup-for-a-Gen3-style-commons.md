@@ -1,4 +1,4 @@
-NB: this is a work in progress
+NB: this is a work in progress, based mostly on discussions with Gen3 as well as their documentation. However, we have not set up our dev version for fence-proof-of-concept exactly like this; the project (with service accounts, etc.) is under renci.org but the domain-wide delegation is from renci-a.org, which is also where the groups live.
 
 The following steps are performed for every Gen3-style "data commons" secondary domain renci-foo.org that we add:
 
