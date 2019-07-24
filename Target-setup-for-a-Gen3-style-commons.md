@@ -1,4 +1,4 @@
-(NB: this is a "best guess" at this point based on documentation at https://github.com/uc-cdis/cirrus) and discussions with Gen3)
+NB: this is a work in progress
 
 The following steps are performed for every Gen3-style "data commons" secondary domain renci-foo.org that we add:
 
@@ -88,6 +88,9 @@ GOOGLE_ADMIN_EMAIL: '<admin email for service account'
 GOOGLE_IDENTITY_DOMAIN 'renci-foo.org'
 GOOGLE_CLOUD_IDENTITY_ADMIN_EMAIL: 'group-admin@renci-foo.org'
 ```
-TODO: The GCS data buckets in the above project first and then move them to another project as soon as everything works, at which point will set the GOOGLE_STORAGE_CREDS to point to credentials created in the data project.
+When launched, the Fence container creates a bucket which automatically create GBAGs, wire service account's permissions up to the bucket, etc. The indexd-stub metadata files (in docker build) must point to this bucket.
+
+POSSIBLE TODO: Move the GCS data buckets to another project, at which point will set the GOOGLE_STORAGE_CREDS to point to credentials created in the data project.
 
 Cirrus setup: https://github.com/uc-cdis/cirrus
+Cloud Identity console: https://cloud.google.com/identity/
