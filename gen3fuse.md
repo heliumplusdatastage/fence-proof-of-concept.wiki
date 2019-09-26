@@ -1,3 +1,5 @@
+![Gen3-style-data-access-arch-process-diagram](https://user-images.githubusercontent.com/7807654/65712777-c866a680-e065-11e9-98cb-ab5c785db5e1.png)
+
 ```
 //
 // Pseudo-script for installing https://github.com/uc-cdis/gen3-fuse
