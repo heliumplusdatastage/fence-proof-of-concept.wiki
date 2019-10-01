@@ -85,6 +85,8 @@ curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "accep
 ```
 Open a tab and open Web Developer -> Web Console -> Network tab
 
+Substitute target Fence endpoint's URL in place of "m1.europa .." below:
+
 http://m1.europa.renci.org/oauth2/authorize?client_id=hGwB2MuuKQrargO3bgoWOQiJtMPiA1WTsslJPduU&response_type=code&redirect_uri=http%3A%2F%2Fm1.europa.renci.org%2F&scope=openid&confirm=yes
 
 In the network tab on the 200 response line do "edit and resend"
