@@ -81,7 +81,7 @@ curl -X POST "https://dev-auth.commonsshare.org/fence/credentials/api" -H "accep
   "key_id": "6e6856fe-6d13-48ef-9af6-c378f052890a"
 }
 ```
-### This can also be done in browser (FF):
+### Obtaining an API key can also be done in a browser (FF):
 ```
 Open a tab and open Web Developer -> Web Console -> Network tab
 
